@@ -1,0 +1,171 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farmer Registration - AgriSystem</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <div class="registration-container">
+        <div class="registration-image">
+            <h1>🌾 AgriSystem</h1>
+            <p>Join thousands of farmers who trust our platform for better agricultural management and advisory services.</p>
+            <ul class="feature-list">
+                <li>Personalized crop recommendations</li>
+                <li>Soil health monitoring</li>
+                <li>Weather-based alerts</li>
+                <li>Expert agricultural advice</li>
+                <li>Community support network</li>
+            </ul>
+        </div>
+
+        <div class="registration-form">
+            <div class="form-header">
+                <h2>Farmer Registration</h2>
+                <p>Create your account to get started</p>
+            </div>
+
+            <div class="success-message" id="successMessage">
+                ✅ Registration successful! Welcome to AgriSystem.
+            </div>
+
+            <div class="error-message" id="errorMessage">
+                ❌ Please fix the errors below and try again.
+            </div>
+
+            <form id="registrationForm" novalidate action="http://127.0.0.1:8000/farmers/add/" method="POST">
+                {% csrf_token %}
+
+                <div class="form-group">
+                    <label class="form-label" for="farmer_id">
+                        Farmer ID <span class="required">*</span>
+                    </label>
+                    <div class="input-group">
+                        <span class="input-icon">🆔</span>
+                        <input 
+                            type="text" 
+                            id="farmer_id" 
+                            name="farmer_id" 
+                            class="form-input" 
+                            placeholder="Enter your farmer ID"
+                            required
+                        >
+                    </div>
+                    <div class="validation-message" id="farmerIdError"></div>
+                    <div class="form-help">Your unique farmer identification number</div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="name">
+                        Full Name <span class="required">*</span>
+                    </label>
+                    <div class="input-group">
+                        <span class="input-icon">👤</span>
+                        <input 
+                            type="text" 
+                            id="name" 
+                            name="name" 
+                            class="form-input" 
+                            placeholder="Enter your full name"
+                            required
+                            minlength="2"
+                        >
+                    </div>
+                    <div class="validation-message" id="nameError"></div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="phoneNo">
+                        Phone Number <span class="required">*</span>
+                    </label>
+                    <div class="input-group">
+                        <span class="input-icon">📱</span>
+                        <input 
+                            type="tel" 
+                            id="phoneNo" 
+                            name="phoneNo" 
+                            class="form-input" 
+                            placeholder="Enter 10-digit phone number"
+                            required
+                            pattern="[6-9][0-9]{9}"
+                            maxlength="10"
+                        >
+                    </div>
+                    <div class="validation-message" id="phoneError"></div>
+                    <div class="form-help">10-digit mobile number without country code</div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="preferredLanguage">
+                        Preferred Language <span class="required">*</span>
+                    </label>
+                    <div class="input-group">
+                        <select id="preferredLanguage" name="preferredLanguage" class="form-select" required>
+                            <option value="">Select your preferred language</option>
+                            <option value="english">English</option>
+                            <option value="hindi">Hindi (हिंदी)</option>
+                            <option value="marathi">Marathi (मराठी)</option>
+                        </select>
+                    </div>
+                    <div class="validation-message" id="preferredLanguageError"></div>
+                    <div class="form-help">Language for communication and notifications</div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label" for="region">
+                            Region <span class="required">*</span>
+                        </label>
+                        <div class="input-group">
+                            <span class="input-icon">📍</span>
+                            <input 
+                                type="text" 
+                                id="region" 
+                                name="region" 
+                                class="form-input" 
+                                placeholder="e.g., Maharashtra"
+                                required
+                                minlength="2"
+                            >
+                        </div>
+                        <div class="validation-message" id="regionError"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="landSize">
+                            Land Size (acres) <span class="required">*</span>
+                        </label>
+                        <div class="input-group">
+                            <span class="input-icon">🏞️</span>
+                            <input 
+                                type="number" 
+                                id="landSize" 
+                                name="landSize" 
+                                class="form-input" 
+                                placeholder="0.0"
+                                required
+                                min="0.1"
+                                step="0.1"
+                            >
+                        </div>
+                        <div class="validation-message" id="landSizeError"></div>
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-btn" id="submitBtn">
+                    <span class="loading-spinner" id="loadingSpinner"></span>
+                    <span id="submitText">Register Now</span>
+                </button>
+            </form>
+
+            <div class="login-link">
+                Already have an account? <a href="#" onclick="showLoginForm()">Sign in here</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="{% static 'js/script.js' %}"></script>
+</body>
+</html>
